@@ -10,6 +10,7 @@ File Support:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="mobile-web-app-capable" content="yes"> <!-- add-on -->
   <title>SNE-eDocument (eDS)</title>
 
   <!-- PWA -->
@@ -1205,7 +1206,12 @@ File Support:
       document.getElementById('iosGuide').classList.remove('show');
     });
 
-
+    // ─── iOS ที่ไม่ใช่ Safari ─────────────────
+    if (isIOS() && /CriOS|FxiOS|EdgiOS/i.test(navigator.userAgent)) {
+      document.querySelector('#iosGuide .ios-step span').innerHTML =
+        'คัดลอกลิงก์ เปิดใน <strong>Safari</strong> แล้วกดปุ่ม <strong>Share</strong> (□↑)';
+    }
+    
   </script>
 </body>
 </html>
